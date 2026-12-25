@@ -1,0 +1,33 @@
+# Billy Goes Bowling. Build with:  python -m centris build .
+[game]
+name = "Billy Goes Bowling"
+exe = "billygoesbowling"  # billygoesbowling.exe on Windows; written next to this file
+data_dir = "BillyGoesBowlingData"  # saves and preferences live here, next to the executable
+default_save = "Billy Goes Bowling.save"
+
+[source]
+# Your own copy of the original game: a StuffIt/Compact Pro archive, a disk image or a MacBinary
+# file. It is not committed; set the real path in game.local.toml or pass --source to the build.
+archive = "Billy_Goes_Bowling.SIT"
+app = "Billy Goes Bowling 1.0:Billy Goes Bowling"
+# The release this project is made for; another one is rejected.
+rsrc_sha256 = "3a62bd8a30cfb55f4bda1e3919795444d7947b7b85112ae36e50ea7eab32133d"
+
+# Documents the game opens at run time are copied into the data folder:
+[[source.files]]
+from = "Billy Goes Bowling 1.0:*"
+
+[runtime]
+scale = 2  # screen pixels per Mac pixel; 0 remembers the user's choice
+controls = "classic"  # "classic" System 7 look, or "modern" flat desktop-style controls
+backend = "auto"  # auto: win32 on Windows, sdl2 on Linux
+screen_depth = 4  # the game insists on a 16-colour screen
+screen = "512x342"  # the size it is drawn for; it writes to the screen memory itself, so its window must cover the screen
+
+# The routine that centres a dialog stores the screen address through A1, which it never sets. On a
+# Macintosh the dialog call before it changes A1; here A1 still points at the key settings.
+[[m68k.patch]]
+address = 0x20148
+expect = "22a8ff86"
+replace = "4e714e71"
+comment = "do not overwrite the keys for left and right when the Controls dialog opens"
