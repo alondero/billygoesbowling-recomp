@@ -31,3 +31,6 @@ address = 0x20148
 expect = "22a8ff86"
 replace = "4e714e71"
 comment = "do not overwrite the keys for left and right when the Controls dialog opens"
+
+[android]
+icon = "original"
